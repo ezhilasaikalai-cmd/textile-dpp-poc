@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Dark blue straight leg jeans">
+  <defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#233a63"/><stop offset=".5" stop-color="#4a6797"/><stop offset="1" stop-color="#263e69"/></linearGradient></defs>
+  <g stroke="#182947" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#1c2f52" d="M126 28q74 14 148 0l2 26q-76 14-152 0z"/>
+    <path fill="url(#l)" d="M124 54q38 7 76 7v82l-10 273q-42 6-80 0-6-190 14-362z"/>
+    <path fill="url(#l)" d="M276 54q-38 7-76 7v82l10 273q42 6 80 0 6-190-14-362z"/>
+    <path fill="#2f4a78" d="M125 28q75 14 150 0l1 26q-76 14-152 0z"/>
+    <path fill="none" d="M200 61v82l-3 20M200 143l3 20"/>
+    <path fill="#2f4a78" d="M142 27h9v34h-9zM249 27h9v34h-9z"/>
+  </g>
+  <g fill="none" stroke="#d29a4a" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round">
+    <path d="M127 34q73 13 146 0M125 49q75 13 150 0"/>
+    <path d="M168 62q-4 36-48 38M232 62q4 36 48 38M216 62v44q0 24-14 32"/>
+    <path d="M111 404q39 6 79 0M210 404q40 6 79 0M206 172l7 226M194 172l-7 226"/>
+  </g>
+  <circle cx="200" cy="46" r="6" fill="#c08a45" stroke="#7c5522" stroke-width="1.5"/>
+  <g fill="#c08a45"><circle cx="168" cy="64" r="2.5"/><circle cx="232" cy="64" r="2.5"/><circle cx="121" cy="100" r="2.5"/><circle cx="279" cy="100" r="2.5"/></g>
+</svg>

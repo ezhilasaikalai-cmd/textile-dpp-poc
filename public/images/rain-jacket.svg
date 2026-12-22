@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Yellow hooded rain jacket">
+  <defs><linearGradient id="j" x1="0" x2="1"><stop offset="0" stop-color="#c9921c"/><stop offset=".3" stop-color="#ebb83c"/><stop offset=".7" stop-color="#ebb83c"/><stop offset="1" stop-color="#c58d18"/></linearGradient></defs>
+  <g stroke="#7d5a10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#d9a429" d="M106 110Q76 122 66 156L28 336q-2 12 10 15l32 7q10 2 13-9l33-139zM294 110q30 12 40 46l38 180q2 12-10 15l-32 7q-10 2-13-9l-33-139z"/>
+    <path fill="url(#j)" d="M148 92l-42 18q8 60 4 120-2 90-10 170 100 16 200 0-8-80-10-170-4-60 4-120l-42-18z"/>
+    <path fill="#dca72d" d="M146 100Q126 20 200 18t54 82q-24 26-54 26t-54-26z"/>
+    <path fill="#5b4a26" d="M164 92q-12-50 36-50t36 50q-14 20-36 20t-36-20z"/>
+    <path fill="#c9951f" d="M191 118h18v289h-18z"/>
+    <path fill="#dca72d" d="M118 286h56v15h-56zM226 286h56v15h-56z"/>
+    <path fill="none" d="M124 301v58h45v-58M231 301v58h45v-58M32 318l46 10M368 318l-46 10"/>
+    <path fill="none" stroke="#f6edda" stroke-width="3" d="M180 116v40M220 116v40"/>
+  </g>
+  <g fill="#6a4d10"><circle cx="200" cy="150" r="4"/><circle cx="200" cy="205" r="4"/><circle cx="200" cy="260" r="4"/><circle cx="200" cy="315" r="4"/><circle cx="200" cy="370" r="4"/></g>
+</svg>

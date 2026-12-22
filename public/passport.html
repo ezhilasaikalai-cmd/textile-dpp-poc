@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Product Passport</title>
+  <meta name="theme-color" content="#22355c">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="passport-page">
+  <header class="bar">
+    <a class="brand" href="/">Textile DPP</a>
+    <label class="viewer">View as <select id="role"></select></label>
+  </header>
+  <main id="main" class="passport" tabindex="-1"></main>
+  <footer class="foot">Proof of concept with fictional data. Scores and classes use placeholder scales.</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/passport.js"></script>
+</body>
+</html>
