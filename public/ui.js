@@ -1,3 +1,9 @@
+// The read-only site (build-static.js) adds this tag. It holds the folder the site is served from.
+const base = document.querySelector('meta[name="dpp-base"]')?.content;
+export const readOnly = base !== undefined;
+export const url = (path) => (base ?? '') + path;
+export const localPath = () => location.pathname.slice((base ?? '').length);
+
 export const ACCESS = { public: 'Public', legitimate: 'Legitimate interest', authority: 'Authority only', dual: 'Legitimate interest / Authority' };
 
 // Builds elements with text nodes, never HTML strings, so passport data cannot inject markup.
@@ -15,6 +21,11 @@ export function h(tag, props = {}, ...children) {
 }
 
 export async function api(path, { role, method = 'GET', body } = {}) {
+  if (readOnly) {
+    const res = await fetch(url(`/data/${role ?? 'public'}${path.replace('/api', '')}.json`));
+    if (!res.ok) throw new Error('No published passport for this identifier');
+    return res.json();
+  }
   const res = await fetch(path, { method, body: body instanceof Blob ? body : body && JSON.stringify(body), headers: role && role !== 'public' ? { Authorization: `Bearer demo-${role}` } : {} });
   if (res.headers.get('content-type')?.startsWith('image/svg')) return res.text();
   const data = await res.json();
@@ -43,7 +54,7 @@ export function table(heads, rows) {
   return h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, heads.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, rows)));
 }
 
-export const picture = (src, alt, cls) => h('img', { src, alt, class: cls });
+export const picture = (src, alt, cls) => h('img', { src: src.startsWith('/') ? url(src) : src, alt, class: cls });
 
 export function show(def, value) {
   if (def.type === 'boolean') return value ? 'Yes' : 'No';

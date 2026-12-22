@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Oat-coloured crew neck T-shirt">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d8cdb8"/><stop offset=".25" stop-color="#ece4d4"/><stop offset=".75" stop-color="#ece4d4"/><stop offset="1" stop-color="#d5c9b3"/></linearGradient></defs>
+  <g stroke="#8f8470" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#b9ad96" d="M150 50q50 16 100 0l-8 30q-42 22-84 0z"/>
+    <path fill="url(#g)" d="M150 50 104 68Q82 78 70 102L24 190l62 34 24-42q6 100-2 212 92 14 184 0-8-112-2-212l24 42 62-34-46-88q-12-24-34-34L250 50q-8 46-50 46t-50-46z"/>
+    <path fill="none" d="M138 55q10 56 62 56t62-56"/>
+    <path fill="none" d="M110 182q-2-48 6-92M290 182q2-48-6-92"/>
+    <path fill="none" stroke-dasharray="4 4" stroke-width="1.5" d="m31 178 61 34M369 178l-61 34M109 382q91 14 182 0"/>
+    <path fill="none" stroke="#c3b79f" stroke-width="3" d="M124 214q16 24 12 60M276 220q-16 30-10 66M150 340q20-12 24-36"/>
+  </g>
+</svg>

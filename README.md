@@ -1,6 +1,6 @@
 # Textile DPP proof of concept
 
-A working Digital Product Passport for textile apparel, built on the data points in the JRC draft *Study on DPP content for textile apparel products under ESPR* (file dated 13 May 2026). The study is a proposal ahead of the delegated act, so nothing here shows legal compliance. All companies, products, scores and certificates are invented.
+A working Digital Product Passport for textile apparel, built on the data points in the JRC *Study on DPP content for textile apparel products under ESPR* (file dated 13 May 2026). The study is a proposal ahead of the delegated act, so nothing here shows legal compliance. All companies, products, scores and certificates are invented.
 
 ## Run it
 
@@ -13,6 +13,14 @@ node lib/reset.js   # restore the demo data (restart the server afterwards)
 ```
 
 To scan the QR codes with a phone, set `HOST=0.0.0.0` and `PUBLIC_BASE_URL=http://<your computer's IP>:4173` before starting. Do this only on a trusted network, because the demo logins are not secure.
+
+## Read-only site
+
+`node build-static.js` writes a read-only copy of the demo to `docs/`, which GitHub Pages serves at https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/. Run it again after changing the app or the demo data. QR codes with the live address are in `docs/qr/`.
+
+It always uses the demo data from `lib/seed.js`, never the local database. It has no editing and no server, so its role views are files prepared in advance: they show what each role would see, but do not protect anything. Use it for fictional data only.
+
+To publish somewhere else, set `SITE_URL` before building.
 
 ## Demo script
 

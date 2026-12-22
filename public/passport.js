@@ -1,7 +1,9 @@
-import { h, api, toast, attempt, tag, when, statusTag, show, picture, ACCESS } from './ui.js';
+import { h, api, toast, attempt, tag, when, statusTag, show, picture, url, localPath, readOnly, ACCESS } from './ui.js';
 
 const ROLES = { public: 'Consumer (public)', legitimate: 'Recycler or repairer', authority: 'Market surveillance or customs', operator: 'Economic operator' };
 // What each audience needs first, taken from the study's use cases.
+// The read-only site has no operator view, because there is nothing to operate.
+if (readOnly) delete ROLES.operator;
 const KEY = {
   public: ['fibreComposition', 'robustnessScore', 'recyclabilityScore', 'recycledContent', 'pcfClass', 'pefClass', 'warrantyMonths'],
   legitimate: ['fibreComposition', 'soc', 'recyclabilityScore', 'weight', 'components'],
@@ -10,7 +12,7 @@ const KEY = {
 KEY.operator = KEY.authority;
 
 const main = document.getElementById('main'), select = document.getElementById('role');
-const [, , gtin, , lot, , serial] = location.pathname.split('/').map(decodeURIComponent);
+const [, , gtin, , lot, , serial] = localPath().split('/').map(decodeURIComponent);
 const dict = await api('/api/dictionary');
 const byId = Object.fromEntries(dict.fields.map((f) => [f.id, f]));
 let role = sessionStorage.getItem('dpp-role') ?? 'public';
@@ -79,19 +81,23 @@ async function render() {
   }).filter(Boolean);
   blocks.slice(0, 2).forEach((d) => { d.open = true; });
 
-  const inspect = role === 'authority' && lot && h('section', { class: 'panel' }, h('h2', {}, 'Record an inspection'), h('form', { onsubmit: attempt(async (e) => {
+  const inspect = !readOnly && role === 'authority' && lot && h('section', { class: 'panel' }, h('h2', {}, 'Record an inspection'), h('form', { onsubmit: attempt(async (e) => {
     await api(`/api/batches/${gtin}/${lot}/events`, { role, method: 'POST', body: Object.fromEntries(new FormData(e.target)) });
     toast('Inspection recorded'); await render();
   }) }, h('label', { class: 'field' }, h('span', {}, 'Passport status'), h('select', { name: 'status' }, ['active', 'under investigation', 'withdrawn', 'recalled'].map((s) => h('option', { value: s, selected: s === p.status }, s)))),
     h('label', { class: 'field' }, h('span', {}, 'Inspection note'), h('textarea', { name: 'note', rows: 3, required: true, maxlength: '1000' })), h('button', {}, 'Record inspection')));
   const events = p.events?.length > 0 && h('section', { class: 'panel' }, h('h2', {}, 'Inspections'), h('ol', { class: 'log' }, p.events.slice().reverse().map((e) => h('li', {}, statusTag(e.status), ` ${e.note}`, h('div', { class: 'fine' }, `${when(e.at)} · ${e.by}`)))));
   const json = attempt(async () => {
-    const res = await fetch(location.pathname, { headers: { Accept: 'application/ld+json', ...(role !== 'public' && { Authorization: `Bearer demo-${role}` }) } });
+    const id = [gtin, lot, serial].filter(Boolean);
+    const res = await fetch(readOnly ? url(`/data/${role}/jsonld/${id.join('/')}.jsonld`) : location.pathname, { headers: { Accept: 'application/ld+json', ...(role !== 'public' && { Authorization: `Bearer demo-${role}` }) } });
     if (!res.ok) throw new Error('The data could not be downloaded');
     const a = h('a', { href: URL.createObjectURL(await res.blob()), download: `dpp-${[gtin, lot, serial].filter(Boolean).join('-')}.jsonld` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
+  const share = readOnly && h('section', { class: 'panel share' }, h('img', { src: url(`/qr/${[gtin, lot, serial].filter(Boolean).join('-')}.png`), alt: `QR code for the ${name} passport`, class: 'qr' }),
+    h('div', {}, h('h2', {}, 'Data carrier'), h('p', {}, 'On the garment, this QR code would be on the label. Scan it to open this passport on a phone.')));
+  const notice = readOnly && h('p', { class: 'fine' }, 'This read-only demo has no login. "View as" shows what each role would see. A real passport system would keep restricted values on a server.');
   main.replaceChildren(hero, h('div', { class: 'content' }, ...[highlights,
-    !lot && h('p', { class: 'panel' }, 'This is the model view, as an online shop could show it before purchase. Batch data appears once a specific garment is assigned. ', p.batches.map((b) => [h('a', { href: `/01/${gtin}/10/${b}` }, `Batch ${b}`), ' '])),
-    h('div', { class: 'sections' }, blocks), events, inspect, h('p', {}, h('button', { type: 'button', class: 'quiet', onclick: json }, 'Download as JSON-LD'))].filter(Boolean)));
+    !lot && h('p', { class: 'panel' }, 'This is the model view, as an online shop could show it before purchase. Batch data appears once a specific garment is assigned. ', p.batches.map((b) => [h('a', { href: url(`/01/${gtin}/10/${b}`) }, `Batch ${b}`), ' '])),
+    h('div', { class: 'sections' }, blocks), events, inspect, share, notice, h('p', {}, h('button', { type: 'button', class: 'quiet', onclick: json }, 'Download as JSON-LD'))].filter(Boolean)));
 }
 render();

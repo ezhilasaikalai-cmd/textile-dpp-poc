@@ -5,6 +5,10 @@ import { DEMO } from '../lib/seed.js';
 import { FIELDS, BY_ID } from '../lib/dictionary.js';
 import { formatError } from '../lib/validate.js';
 import { createApp } from '../server.js';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../build-static.js';
 import { qrMatrix, rsDivisor, rsRemainder } from '../lib/qr.js';
 
 const TEE = [DEMO.tee, 'PT26-0418'], JEANS = [DEMO.jeans, 'TR26-1107'], JACKET = [DEMO.jacket, 'VN26-0902'];
@@ -167,6 +171,21 @@ test('product images: demo files, upload, type check, roles and clean-up', async
   await put(png);
   assert.equal((await call(first)).status, 404);
   assert.equal(Object.keys(store.db.images).length, 1);
+});
+
+test('read-only site: right pages, right data per role, no drafts, no operator data', (t) => {
+  const out = mkdtempSync(join(tmpdir(), 'dpp-'));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  build(out, 'https://example.com/demo');
+  const read = (p) => readFileSync(join(out, p), 'utf8');
+  const jeans = (role) => read(`data/${role}/passports/${JEANS.join('/')}.json`) + read(`data/${role}/jsonld/${JEANS.join('/')}.jsonld`);
+  assert.ok(!/Silicone softener|export@example|DEMO-GRS/.test(jeans('public')) && jeans('public').includes('0.02'));
+  assert.ok(jeans('legitimate').includes('Silicone softener') && !jeans('legitimate').includes('export@example'));
+  assert.ok(jeans('authority').includes('export@example'));
+  assert.ok(read(`01/${TEE[0]}/10/${TEE[1]}/21/A000123/index.html`).includes('href="/demo/styles.css"'));
+  const files = readdirSync(out, { recursive: true }).map(String);
+  assert.ok(!files.some((f) => f.includes(DEMO.jacket)));
+  assert.deepEqual(files.filter((f) => /operator.*json$/.test(f)).length, 1);
 });
 
 // Reads a QR matrix back from the symbol alone: format bits, mask, zigzag, de-interleave.

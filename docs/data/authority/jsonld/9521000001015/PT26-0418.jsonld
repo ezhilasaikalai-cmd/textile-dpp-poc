@@ -1,0 +1,226 @@
+{
+  "@context": {
+    "dpp": "https://example.org/textile-dpp#",
+    "gs1": "https://ref.gs1.org/voc/",
+    "gtin": "gs1:gtin",
+    "lot": "gs1:hasBatchLotNumber",
+    "serial": "gs1:hasSerialNumber",
+    "@vocab": "https://example.org/textile-dpp#"
+  },
+  "@id": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/01/9521000001015/10/PT26-0418",
+  "@type": "dpp:TextileProductPassport",
+  "gtin": "9521000001015",
+  "lot": "PT26-0418",
+  "passportLevel": "batch",
+  "status": "active",
+  "version": 2,
+  "productName": {
+    "value": "Everyday Crew T-shirt",
+    "granularity": "model"
+  },
+  "productImage": {
+    "value": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/images/t-shirt.svg",
+    "granularity": "model"
+  },
+  "esprCategory": {
+    "value": "Knitted",
+    "granularity": "model"
+  },
+  "pefcrCategory": {
+    "value": "T-shirts",
+    "granularity": "model"
+  },
+  "hsCode": {
+    "value": "610910",
+    "granularity": "model"
+  },
+  "countryOfOrigin": {
+    "value": "Portugal",
+    "granularity": "batch"
+  },
+  "manufacturingDate": {
+    "value": "2026-04-18",
+    "granularity": "batch"
+  },
+  "manufacturerInEu": {
+    "value": true,
+    "granularity": "batch"
+  },
+  "manufacturerId": {
+    "value": "9522000000015",
+    "granularity": "batch"
+  },
+  "manufacturerEori": {
+    "value": "PT952000001",
+    "granularity": "batch"
+  },
+  "manufacturerName": {
+    "value": "Linha Clara Têxteis (demo)",
+    "granularity": "batch"
+  },
+  "manufacturerAddress": {
+    "value": "Rua do Exemplo 12, 4750-000 Barcelos, Portugal",
+    "granularity": "batch"
+  },
+  "manufacturerContact": {
+    "value": "compliance@example.com",
+    "granularity": "batch"
+  },
+  "facilityId": {
+    "value": "9522000000022",
+    "granularity": "batch"
+  },
+  "fibreComposition": {
+    "value": [
+      {
+        "part": "Main fabric",
+        "fibre": "Cotton",
+        "percent": 95
+      },
+      {
+        "part": "Main fabric",
+        "fibre": "Elastane",
+        "percent": 5
+      }
+    ],
+    "granularity": "model"
+  },
+  "robustnessScore": {
+    "value": 7.2,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "robustnessRoute": {
+    "value": "self-declaration",
+    "granularity": "model"
+  },
+  "visualInspection": {
+    "value": 4,
+    "unit": "grade",
+    "granularity": "batch"
+  },
+  "spirality": {
+    "value": 2.8,
+    "unit": "%",
+    "granularity": "batch"
+  },
+  "dimensionalChange": {
+    "value": -3.5,
+    "unit": "%",
+    "granularity": "batch"
+  },
+  "robustnessDeclaration": {
+    "value": "DoC-RB-2026-0418",
+    "granularity": "batch"
+  },
+  "soc": {
+    "value": [],
+    "granularity": "batch"
+  },
+  "recyclabilityScore": {
+    "value": 6.5,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "recyclabilityRoute": {
+    "value": "self-declaration",
+    "granularity": "model"
+  },
+  "recyclabilityDeclaration": {
+    "value": "DoC-RC-2026-014",
+    "granularity": "model"
+  },
+  "recycledContent": {
+    "value": 20,
+    "unit": "%",
+    "granularity": "model"
+  },
+  "recycledOrigin": {
+    "value": "Pre-consumer",
+    "granularity": "batch"
+  },
+  "recycledRoute": {
+    "value": "self-declaration",
+    "granularity": "model"
+  },
+  "weightExclTrims": {
+    "value": 0.16,
+    "unit": "kg",
+    "granularity": "batch"
+  },
+  "recycledAmount": {
+    "value": 0.032,
+    "unit": "kg",
+    "granularity": "model"
+  },
+  "recycledDeclaration": {
+    "value": "DoC-RCY-2026-0418",
+    "granularity": "batch"
+  },
+  "organicContent": {
+    "value": 75,
+    "unit": "%",
+    "granularity": "model"
+  },
+  "organicRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "organicCertificate": {
+    "value": "DEMO-ORG-88120",
+    "granularity": "batch"
+  },
+  "euEcolabel": {
+    "value": false,
+    "granularity": "model"
+  },
+  "pcfClass": {
+    "value": "B",
+    "granularity": "model"
+  },
+  "footprintRoute": {
+    "value": "self-declaration",
+    "granularity": "model"
+  },
+  "pcfAbsolute": {
+    "value": 14.8,
+    "unit": "kg CO₂e/kg",
+    "granularity": "model"
+  },
+  "pcfBenchmark": {
+    "value": 82,
+    "unit": "%",
+    "granularity": "model"
+  },
+  "footprintParameters": {
+    "value": "Demo values. Spinning and knitting: supplier energy data 2025. Dyeing: PEFCR default dataset. Transport: PEFCR default scenario.",
+    "granularity": "model"
+  },
+  "weight": {
+    "value": 0.165,
+    "unit": "kg",
+    "granularity": "model"
+  },
+  "footprintDeclaration": {
+    "value": "DoC-PCF-2026-014",
+    "granularity": "model"
+  },
+  "careInstructions": {
+    "value": "Machine wash at 30 °C with similar colours. Do not bleach. Line dry. Iron at low temperature. Do not dry clean.",
+    "granularity": "model"
+  },
+  "repairInstructions": {
+    "value": "https://example.com/repair/crew-t-shirt",
+    "granularity": "model"
+  },
+  "repairContact": {
+    "value": "repairs@example.com",
+    "granularity": "model"
+  },
+  "warrantyMonths": {
+    "value": 36,
+    "unit": "months",
+    "granularity": "model"
+  },
+  "withheld": []
+}

@@ -1,4 +1,4 @@
-import { h, api, toast, attempt, tag, when, statusTag, table, picture, ACCESS } from './ui.js';
+import { h, api, toast, attempt, tag, when, statusTag, table, picture, url, readOnly, ACCESS } from './ui.js';
 
 const main = document.getElementById('main');
 const op = { role: 'operator' };
@@ -20,7 +20,7 @@ async function passports() {
         h('h2', {}, m.productName),
         h('p', { class: 'id' }, `GTIN ${m.gtin}`, h('br'), !b ? 'No batch yet' : b.serial ? `Serial ${b.serial}` : `Lot ${b.lot}`, b?.serial && [h('br'), `From lot ${b.lot}`]),
         b && h('div', { class: 'progress' }, h('meter', { min: 0, max: b.needed, value: b.filled, 'aria-label': 'Required data provided' }), h('p', { class: 'fine' }, `${b.filled} of ${b.needed} required data points`, b.errors > 0 && `, ${b.errors} ${b.errors === 1 ? 'error' : 'errors'}`)),
-        b?.registeredVersion ? h('a', { class: 'button', href: `/01/${m.gtin}/10/${b.lot}${b.serial ? `/21/${b.serial}` : ''}`, 'aria-label': `View passport: ${m.productName}` }, 'View passport') : h('p', { class: 'fine' }, 'The passport opens once it is registered.')))))),
+        b?.registeredVersion ? h('a', { class: 'button', href: url(`/01/${m.gtin}/10/${b.lot}${b.serial ? `/21/${b.serial}` : ''}`), 'aria-label': `View passport: ${m.productName}` }, 'View passport') : h('p', { class: 'fine' }, 'The passport opens once it is registered.')))))),
   ];
 }
 
@@ -190,7 +190,7 @@ let current = location.hash;
 async function render(top = true) {
   const [, view = '', a, b] = location.hash.split('/').map(decodeURIComponent);
   try {
-    const page = view === 'edit' ? await edit(a, b) : view === 'dictionary' ? dictionary() : await passports();
+    const page = view === 'edit' && !readOnly ? await edit(a, b) : view === 'dictionary' ? dictionary() : await passports();
     main.replaceChildren(...page.filter(Boolean));
   } catch (e) { main.replaceChildren(h('h1', {}, 'This page could not be loaded'), h('p', {}, e.message), h('a', { href: '#/' }, 'Back to passports')); }
   document.querySelectorAll('.bar nav a').forEach((l) => { const t = l.getAttribute('href').slice(2); (t === view || (t === '' && view === 'edit')) ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); });

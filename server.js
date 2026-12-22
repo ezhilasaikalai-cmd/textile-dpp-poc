@@ -23,6 +23,14 @@ export function buildPassport(store, who, gtin, lot, serial) {
     ...(official && { events: b.events, audit: store.auditFor(gtin, lot), items: store.itemsOf(gtin, lot).map((i) => i.serial) }) };
 }
 
+export const overview = (store) => Object.values(store.db.models).map((model) => ({
+    gtin: model.gtin, productName: model.fields.productName, image: model.fields.productImage, category: model.fields.pefcrCategory,
+    batches: store.batchesOf(model.gtin).map((b) => {
+      const { errors, warnings, needed, filled } = store.validation(b.gtin, b.lot), reg = store.registryEntry(b.gtin, b.lot);
+      return { lot: b.lot, serials: store.itemsOf(b.gtin, b.lot).map((i) => i.serial), status: b.status, version: b.version, registeredVersion: reg?.version ?? null, errors, warnings, needed, filled };
+    }),
+  }));
+
 // Terms with a clear GS1 Web Vocabulary match use it. The rest use a placeholder
 // namespace until the Commission publishes a dictionary (study section 8).
 export function toJsonLd(p, base) {
@@ -92,13 +100,7 @@ export function createApp(store, baseUrl) {
     }
     if (at('GET', /^\/api\/overview$/)) {
       need('operator');
-      return send(200, Object.values(store.db.models).map((model) => ({
-        gtin: model.gtin, productName: model.fields.productName, image: model.fields.productImage, category: model.fields.pefcrCategory,
-        batches: store.batchesOf(model.gtin).map((b) => {
-          const { errors, warnings, needed, filled } = store.validation(b.gtin, b.lot), reg = store.registryEntry(b.gtin, b.lot);
-          return { lot: b.lot, serials: store.itemsOf(b.gtin, b.lot).map((i) => i.serial), status: b.status, version: b.version, registeredVersion: reg?.version ?? null, errors, warnings, needed, filled };
-        }),
-      })));
+      return send(200, overview(store));
     }
     if ((m = at('GET', /^\/api\/validation\/(\d{13})\/([^/]+)$/))) { need('operator', 'authority'); if (who.role === 'authority' && !store.isPublished(m[1], m[2])) throw new DppError(404, 'No published passport for this identifier'); return send(200, store.validation(m[1], m[2])); }
     if (at('GET', /^\/api\/registry$/)) { need('operator', 'authority'); return send(200, Object.values(store.db.registry).map((r) => ({ ...r, status: store.batch(r.gtin, r.lot).status }))); }

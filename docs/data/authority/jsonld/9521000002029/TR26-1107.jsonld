@@ -1,0 +1,230 @@
+{
+  "@context": {
+    "dpp": "https://example.org/textile-dpp#",
+    "gs1": "https://ref.gs1.org/voc/",
+    "gtin": "gs1:gtin",
+    "lot": "gs1:hasBatchLotNumber",
+    "serial": "gs1:hasSerialNumber",
+    "@vocab": "https://example.org/textile-dpp#"
+  },
+  "@id": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/01/9521000002029/10/TR26-1107",
+  "@type": "dpp:TextileProductPassport",
+  "gtin": "9521000002029",
+  "lot": "TR26-1107",
+  "passportLevel": "batch",
+  "status": "active",
+  "version": 2,
+  "productName": {
+    "value": "Straight Leg Jeans",
+    "granularity": "model"
+  },
+  "productImage": {
+    "value": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/images/jeans.svg",
+    "granularity": "model"
+  },
+  "esprCategory": {
+    "value": "High denim product",
+    "granularity": "model"
+  },
+  "pefcrCategory": {
+    "value": "Pants and shorts",
+    "granularity": "model"
+  },
+  "hsCode": {
+    "value": "620342",
+    "granularity": "model"
+  },
+  "taricCode": {
+    "value": "6203423100",
+    "granularity": "model"
+  },
+  "countryOfOrigin": {
+    "value": "Türkiye",
+    "granularity": "batch"
+  },
+  "manufacturingDate": {
+    "value": "2026-11-07",
+    "granularity": "batch"
+  },
+  "manufacturerInEu": {
+    "value": false,
+    "granularity": "batch"
+  },
+  "manufacturerId": {
+    "value": "9522000000114",
+    "granularity": "batch"
+  },
+  "manufacturerName": {
+    "value": "Mavi Örnek Denim (demo)",
+    "granularity": "batch"
+  },
+  "manufacturerAddress": {
+    "value": "Örnek Cad. 5, 16000 Bursa, Türkiye",
+    "granularity": "batch"
+  },
+  "manufacturerContact": {
+    "value": "export@example.com",
+    "granularity": "batch"
+  },
+  "facilityId": {
+    "value": "9522000000121",
+    "granularity": "batch"
+  },
+  "importerId": {
+    "value": "9522000000213",
+    "granularity": "batch"
+  },
+  "importerEori": {
+    "value": "NL952000021",
+    "granularity": "batch"
+  },
+  "importerName": {
+    "value": "Noordkade Apparel Import (demo)",
+    "granularity": "batch"
+  },
+  "importerAddress": {
+    "value": "Voorbeeldkade 21, 3011 AA Rotterdam, Netherlands",
+    "granularity": "batch"
+  },
+  "importerContact": {
+    "value": "dpp@example.com",
+    "granularity": "batch"
+  },
+  "fibreComposition": {
+    "value": [
+      {
+        "part": "Main fabric",
+        "fibre": "Cotton",
+        "percent": 79
+      },
+      {
+        "part": "Main fabric",
+        "fibre": "Polyester",
+        "percent": 19
+      },
+      {
+        "part": "Main fabric",
+        "fibre": "Elastane",
+        "percent": 2
+      },
+      {
+        "part": "Pocket lining",
+        "fibre": "Polyester",
+        "percent": 65
+      },
+      {
+        "part": "Pocket lining",
+        "fibre": "Cotton",
+        "percent": 35
+      }
+    ],
+    "granularity": "model"
+  },
+  "components": {
+    "value": [
+      {
+        "component": "Fly button",
+        "gtin": "9521000009011",
+        "spec": "Brass, 17 mm shank button"
+      },
+      {
+        "component": "Zip",
+        "gtin": "9521000009028",
+        "spec": "Metal, 14 cm, closed end"
+      }
+    ],
+    "granularity": "model"
+  },
+  "robustnessScore": {
+    "value": 8.1,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "robustnessRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "robustnessCertificate": {
+    "value": "DEMO-LAB-RB-5521",
+    "granularity": "model"
+  },
+  "soc": {
+    "value": [
+      {
+        "name": "Octamethylcyclotetrasiloxane (D4)",
+        "ec": "209-136-7",
+        "cas": "556-67-2",
+        "location": "Silicone softener finish on main fabric",
+        "concentration": 0.02,
+        "safeUse": "The identification of the substance is enough to allow safe use.",
+        "eol": "Tell the recycler about the silicone finish before chemical recycling."
+      }
+    ],
+    "granularity": "batch"
+  },
+  "recyclabilityScore": {
+    "value": 4.3,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "recyclabilityRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "recyclabilityCertificate": {
+    "value": "DEMO-LAB-RC-5522",
+    "granularity": "model"
+  },
+  "recycledContent": {
+    "value": 19,
+    "unit": "%",
+    "granularity": "model"
+  },
+  "recycledOrigin": {
+    "value": "Post-consumer",
+    "granularity": "batch"
+  },
+  "recycledRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "recycledCertificate": {
+    "value": "DEMO-GRS-30471",
+    "granularity": "batch"
+  },
+  "pcfClass": {
+    "value": "C",
+    "granularity": "model"
+  },
+  "footprintRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "weight": {
+    "value": 0.68,
+    "unit": "kg",
+    "granularity": "model"
+  },
+  "footprintCertificate": {
+    "value": "DEMO-PCF-9917",
+    "granularity": "model"
+  },
+  "careInstructions": {
+    "value": "Wash inside out at 30 °C. Wash dark colours separately. Do not bleach. Do not tumble dry. Iron at medium temperature.",
+    "granularity": "model"
+  },
+  "repairContact": {
+    "value": "https://example.com/jeans-repair",
+    "granularity": "model"
+  },
+  "commercialEntries": {
+    "value": [
+      {
+        "label": "Carton code",
+        "value": "NK-TR-1107-A"
+      }
+    ],
+    "granularity": "batch"
+  },
+  "withheld": []
+}

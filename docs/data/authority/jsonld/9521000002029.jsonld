@@ -1,0 +1,144 @@
+{
+  "@context": {
+    "dpp": "https://example.org/textile-dpp#",
+    "gs1": "https://ref.gs1.org/voc/",
+    "gtin": "gs1:gtin",
+    "lot": "gs1:hasBatchLotNumber",
+    "serial": "gs1:hasSerialNumber",
+    "@vocab": "https://example.org/textile-dpp#"
+  },
+  "@id": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/01/9521000002029",
+  "@type": "dpp:TextileProductPassport",
+  "gtin": "9521000002029",
+  "passportLevel": "model",
+  "productName": {
+    "value": "Straight Leg Jeans",
+    "granularity": "model"
+  },
+  "productImage": {
+    "value": "https://ezhilasaikalai-cmd.github.io/textile-dpp-poc/images/jeans.svg",
+    "granularity": "model"
+  },
+  "esprCategory": {
+    "value": "High denim product",
+    "granularity": "model"
+  },
+  "pefcrCategory": {
+    "value": "Pants and shorts",
+    "granularity": "model"
+  },
+  "hsCode": {
+    "value": "620342",
+    "granularity": "model"
+  },
+  "taricCode": {
+    "value": "6203423100",
+    "granularity": "model"
+  },
+  "fibreComposition": {
+    "value": [
+      {
+        "part": "Main fabric",
+        "fibre": "Cotton",
+        "percent": 79
+      },
+      {
+        "part": "Main fabric",
+        "fibre": "Polyester",
+        "percent": 19
+      },
+      {
+        "part": "Main fabric",
+        "fibre": "Elastane",
+        "percent": 2
+      },
+      {
+        "part": "Pocket lining",
+        "fibre": "Polyester",
+        "percent": 65
+      },
+      {
+        "part": "Pocket lining",
+        "fibre": "Cotton",
+        "percent": 35
+      }
+    ],
+    "granularity": "model"
+  },
+  "components": {
+    "value": [
+      {
+        "component": "Fly button",
+        "gtin": "9521000009011",
+        "spec": "Brass, 17 mm shank button"
+      },
+      {
+        "component": "Zip",
+        "gtin": "9521000009028",
+        "spec": "Metal, 14 cm, closed end"
+      }
+    ],
+    "granularity": "model"
+  },
+  "robustnessScore": {
+    "value": 8.1,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "robustnessRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "robustnessCertificate": {
+    "value": "DEMO-LAB-RB-5521",
+    "granularity": "model"
+  },
+  "recyclabilityScore": {
+    "value": 4.3,
+    "unit": "/ 10",
+    "granularity": "model"
+  },
+  "recyclabilityRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "recyclabilityCertificate": {
+    "value": "DEMO-LAB-RC-5522",
+    "granularity": "model"
+  },
+  "recycledContent": {
+    "value": 19,
+    "unit": "%",
+    "granularity": "model"
+  },
+  "recycledRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "pcfClass": {
+    "value": "C",
+    "granularity": "model"
+  },
+  "footprintRoute": {
+    "value": "third-party",
+    "granularity": "model"
+  },
+  "weight": {
+    "value": 0.68,
+    "unit": "kg",
+    "granularity": "model"
+  },
+  "footprintCertificate": {
+    "value": "DEMO-PCF-9917",
+    "granularity": "model"
+  },
+  "careInstructions": {
+    "value": "Wash inside out at 30 °C. Wash dark colours separately. Do not bleach. Do not tumble dry. Iron at medium temperature.",
+    "granularity": "model"
+  },
+  "repairContact": {
+    "value": "https://example.com/jeans-repair",
+    "granularity": "model"
+  },
+  "withheld": []
+}
