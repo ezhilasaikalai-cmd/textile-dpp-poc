@@ -54,6 +54,10 @@ export function table(heads, rows) {
   return h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, heads.map((x) => h('th', { scope: 'col' }, x)))), h('tbody', {}, rows)));
 }
 
+// Each product type has its own colour. The rest use the neutral default in styles.css.
+export const tone = (category) => ({ 'T-shirts': 'tone-moss', 'Pants and shorts': 'tone-marigold' })[category] ?? '';
+export const bar = (percent) => { const fill = h('span'); fill.style.width = `${Math.max(0, Math.min(100, percent))}%`; return h('div', { class: 'bar-track', 'aria-hidden': 'true' }, fill); };
+
 export const picture = (src, alt, cls) => h('img', { src: src.startsWith('/') ? url(src) : src, alt, class: cls });
 
 export function show(def, value) {

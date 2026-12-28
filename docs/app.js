@@ -1,4 +1,4 @@
-import { h, api, toast, attempt, tag, when, statusTag, table, picture, url, readOnly, ACCESS } from './ui.js';
+import { h, api, toast, attempt, tag, when, statusTag, table, picture, tone, bar, url, readOnly, ACCESS } from './ui.js';
 
 const main = document.getElementById('main');
 const op = { role: 'operator' };
@@ -13,13 +13,13 @@ async function passports() {
   return [
     h('h1', {}, 'Passports'),
     h('p', { class: 'lead' }, 'A passport can be set at batch level, or at item level with a serial number for each garment. An item inherits the data of its batch and model.'),
-    h('ul', { class: 'cards' }, models.flatMap((m) => (m.batches.length ? m.batches.flatMap((b) => (b.serials.length ? b.serials.map((serial) => ({ ...b, serial })) : [b])) : [null]).map((b) => h('li', { class: 'card' },
+    h('ul', { class: 'cards' }, models.flatMap((m) => (m.batches.length ? m.batches.flatMap((b) => (b.serials.length ? b.serials.map((serial) => ({ ...b, serial })) : [b])) : [null]).map((b) => h('li', { class: `card ${tone(m.category)}` },
       h('div', { class: 'card-image' }, m.image && picture(m.image, '')),
       h('div', { class: 'card-body' },
         h('p', { class: 'chips' }, b && tag(b.serial ? 'Item passport' : 'Batch passport', 'level'), b && (!b.registeredVersion ? tag('Not registered', 'warn') : b.registeredVersion < b.version ? tag('Changed since registration', 'warn') : b.status === 'active' ? tag('Registered', 'good') : statusTag(b.status))),
         h('h2', {}, m.productName),
         h('p', { class: 'id' }, `GTIN ${m.gtin}`, h('br'), !b ? 'No batch yet' : b.serial ? `Serial ${b.serial}` : `Lot ${b.lot}`, b?.serial && [h('br'), `From lot ${b.lot}`]),
-        b && h('div', { class: 'progress' }, h('meter', { min: 0, max: b.needed, value: b.filled, 'aria-label': 'Required data provided' }), h('p', { class: 'fine' }, `${b.filled} of ${b.needed} required data points`, b.errors > 0 && `, ${b.errors} ${b.errors === 1 ? 'error' : 'errors'}`)),
+        b && h('div', { class: 'progress' }, bar((b.filled / b.needed) * 100), h('p', { class: 'fine' }, `${b.filled} of ${b.needed} required data points`, b.errors > 0 && `, ${b.errors} ${b.errors === 1 ? 'error' : 'errors'}`)),
         b?.registeredVersion ? h('a', { class: 'button', href: url(`/01/${m.gtin}/10/${b.lot}${b.serial ? `/21/${b.serial}` : ''}`), 'aria-label': `View passport: ${m.productName}` }, 'View passport') : h('p', { class: 'fine' }, 'The passport opens once it is registered.')))))),
   ];
 }
