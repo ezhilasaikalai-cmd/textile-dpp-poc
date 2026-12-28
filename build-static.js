@@ -28,9 +28,8 @@ function qrPng(text, scale = 16) {
   return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', head), chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-export function build(out, siteUrl) {
+export function build(out, siteUrl, store = new Store()) { // a new store is in memory, so it always holds the demo data
   const site = siteUrl.replace(/\/$/, ''), base = new URL(site).pathname.replace(/\/$/, '');
-  const store = new Store(); // in memory, so always the demo data
   const write = (path, data) => { const file = join(out, path); mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); };
   const json = (path, data) => write(path, JSON.stringify(data));
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

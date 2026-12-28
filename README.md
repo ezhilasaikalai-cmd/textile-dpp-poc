@@ -25,7 +25,7 @@ To publish somewhere else, set `SITE_URL` before building.
 ## Demo script
 
 1. **Passports**: the T-shirt shows an item-level passport with a serial number, and the jeans show a batch-level passport.
-2. **Completeness check**: compare the two registered products with the City Rain Jacket draft, which cannot be registered because the completeness check finds errors (UC1).
+2. **Completeness check**: both products show all required data points filled. A passport with missing or wrong data cannot be registered (UC1). The tests cover this with an incomplete draft.
 3. **View passport** on the Straight Leg Jeans, then change "View as". The location of the substance of concern appears for a recycler, and certificates appear for an authority (UC3, UC7, UC13).
 4. As an authority, record an inspection and set the status to "recalled".
 5. **Data dictionary**: filter the data points by access or granularity, and download them as CSV.

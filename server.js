@@ -6,7 +6,7 @@ import { BY_ID, publicDictionary } from './lib/dictionary.js';
 import { identify, filterFields } from './lib/access.js';
 import { qrSvg } from './lib/qr.js';
 
-const STATIC = { '/app.js': 'text/javascript', '/passport.js': 'text/javascript', '/ui.js': 'text/javascript', '/styles.css': 'text/css', '/images/t-shirt.svg': 'image/svg+xml', '/images/jeans.svg': 'image/svg+xml', '/images/rain-jacket.svg': 'image/svg+xml' };
+const STATIC = { '/app.js': 'text/javascript', '/passport.js': 'text/javascript', '/ui.js': 'text/javascript', '/styles.css': 'text/css', '/images/t-shirt.svg': 'image/svg+xml', '/images/jeans.svg': 'image/svg+xml' };
 const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' };
 const publicDir = new URL('./public/', import.meta.url);
 

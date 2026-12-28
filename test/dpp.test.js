@@ -11,7 +11,16 @@ import { join } from 'node:path';
 import { build } from '../build-static.js';
 import { qrMatrix, rsDivisor, rsRemainder } from '../lib/qr.js';
 
-const TEE = [DEMO.tee, 'PT26-0418'], JEANS = [DEMO.jeans, 'TR26-1107'], JACKET = [DEMO.jacket, 'VN26-0902'];
+const TEE = [DEMO.tee, 'PT26-0418'], JEANS = [DEMO.jeans, 'TR26-1107'], DRAFT = ['9521000003033', 'DRAFT-1'];
+
+// An incomplete passport with deliberate errors. It exists only in the tests.
+function withDraft(s = new Store()) {
+  s.createModel(DRAFT[0], 'Incomplete draft', 'x');
+  s.updateFields(DRAFT[0], null, { fibreComposition: [{ part: 'Shell', fibre: 'Polyester', percent: 97 }], recycledContent: 50, recycledRoute: 'self-declaration', recycledAmount: 0.15, warrantyMonths: 24 }, 'x');
+  s.createBatch(...DRAFT, 'x');
+  s.updateFields(...DRAFT, { manufacturerInEu: false, weightExclTrims: 0.42 }, 'x');
+  return s;
+}
 
 async function api(t, store = new Store()) {
   const server = createApp(store).listen(0, '127.0.0.1');
@@ -48,16 +57,16 @@ test('identifier check digits', () => {
 });
 
 test('complete batches register, the draft does not', () => {
-  const s = new Store();
+  const s = withDraft();
   assert.equal(s.validation(...TEE).errors, 0);
   assert.equal(s.validation(...JEANS).errors, 0);
-  const r = s.validation(...JACKET);
+  const r = s.validation(...DRAFT);
   assert.ok(r.issues.some((i) => i.field === 'fibreComposition' && /97 %/.test(i.message)));
   assert.ok(r.issues.some((i) => i.field === 'recycledContent' && /35\.7 %/.test(i.message)));
   assert.ok(r.issues.some((i) => i.field === 'warrantyMonths'));
   assert.ok(r.issues.some((i) => i.field === 'soc' && /Missing/.test(i.message)));
   assert.ok(r.issues.some((i) => i.field === 'importerName'));
-  assert.throws(() => s.register(...JACKET, 'x'), /Not registered/);
+  assert.throws(() => s.register(...DRAFT, 'x'), /Not registered/);
 });
 
 test('the verification route decides which compliance fields are needed', () => {
@@ -102,11 +111,11 @@ test('restricted values never leave the server for roles that may not see them',
 });
 
 test('drafts are hidden, roles are enforced, bad tokens are rejected', async (t) => {
-  const call = await api(t);
-  const draft = `/api/passports/${JACKET.join('/')}`;
+  const call = await api(t, withDraft());
+  const draft = `/api/passports/${DRAFT.join('/')}`;
   assert.equal((await call(draft)).status, 404);
   assert.equal((await call(draft, { role: 'authority' })).status, 404);
-  assert.equal((await call(`/api/qr/${JACKET.join('/')}`)).status, 404);
+  assert.equal((await call(`/api/qr/${DRAFT.join('/')}`)).status, 404);
   assert.equal((await call(draft, { role: 'operator' })).status, 200);
   assert.equal((await call(draft, { role: 'nobody' })).status, 401);
   assert.equal((await call('/api/overview')).status, 403);
@@ -128,7 +137,7 @@ test('model address shows model data only, item inherits its batch', async (t) =
 
 test('demo shows an item-level T-shirt and batch-level jeans', async (t) => {
   const call = await api(t), list = (await call('/api/overview', { role: 'operator' })).json();
-  assert.deepEqual(list.map((m) => m.batches[0].serials), [['A000123'], [], []]);
+  assert.deepEqual(list.map((m) => m.batches[0].serials), [['A000123'], []]);
 });
 
 test('registry holds reference data only and customs check compares it', async (t) => {
@@ -156,7 +165,7 @@ test('registering again updates the entry instead of duplicating it', () => {
 
 test('product images: demo files, upload, type check, roles and clean-up', async (t) => {
   const store = new Store(), call = await api(t, store);
-  for (const g of [DEMO.tee, DEMO.jeans, DEMO.jacket]) assert.equal((await call(store.resolve(g).productImage.value)).type, 'image/svg+xml; charset=utf-8');
+  for (const g of [DEMO.tee, DEMO.jeans]) assert.equal((await call(store.resolve(g).productImage.value)).type, 'image/svg+xml; charset=utf-8');
   const url = `/api/models/${DEMO.tee}/image`, png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
   const put = (body, role = 'operator') => call(url, { method: 'PUT', role, body });
   assert.equal((await put(png, 'authority')).status, 403);
@@ -176,7 +185,7 @@ test('product images: demo files, upload, type check, roles and clean-up', async
 test('read-only site: right pages, right data per role, no drafts, no operator data', (t) => {
   const out = mkdtempSync(join(tmpdir(), 'dpp-'));
   t.after(() => rmSync(out, { recursive: true, force: true }));
-  build(out, 'https://example.com/demo');
+  build(out, 'https://example.com/demo', withDraft());
   const read = (p) => readFileSync(join(out, p), 'utf8');
   const jeans = (role) => read(`data/${role}/passports/${JEANS.join('/')}.json`) + read(`data/${role}/jsonld/${JEANS.join('/')}.jsonld`);
   assert.ok(!/Silicone softener|export@example|DEMO-GRS/.test(jeans('public')) && jeans('public').includes('0.02'));
@@ -184,7 +193,7 @@ test('read-only site: right pages, right data per role, no drafts, no operator d
   assert.ok(jeans('authority').includes('export@example'));
   assert.ok(read(`01/${TEE[0]}/10/${TEE[1]}/21/A000123/index.html`).includes('href="/demo/styles.css"'));
   const files = readdirSync(out, { recursive: true }).map(String);
-  assert.ok(!files.some((f) => f.includes(DEMO.jacket)));
+  assert.ok(!files.some((f) => f.includes(DRAFT[0])));
   assert.deepEqual(files.filter((f) => /operator.*json$/.test(f)).length, 1);
 });
 
